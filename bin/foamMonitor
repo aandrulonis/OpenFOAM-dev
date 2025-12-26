@@ -252,8 +252,8 @@ gnuplotPlot() {
     for col in $columns
     do
         # Reinstate the space between the column name and units
-        field="$(echo "$keys" | awk -v c="$col" '{print $c}' | sed 's/\[/ \[/')"
-        plot_line="    \"$file\" using $(flip "1:${col}") with lines title \"$field\""
+	field="$(echo "$keys" | awk -v c="$col" '{print $c}' | sed 's/\[/ \[/')"
+	plot_line="    \"< sed 's/[()]//g' $file\" using $(flip "1:${col}") with lines title \"$field\""
         [ "$col" -ne "$last_col" ] && plot_line="$plot_line, \\"
         echo "$plot_line"
     done
